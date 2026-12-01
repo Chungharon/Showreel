@@ -1,22 +1,20 @@
 import type { Metadata } from 'next'
-import { Inter } from 'next/font/google'
+import { Anton, Inter_Tight, JetBrains_Mono } from 'next/font/google'
 import './globals.css'
 
-const inter = Inter({ subsets: ['latin'] })
+const display = Anton({ weight: '400', subsets: ['latin'], variable: '--font-display' })
+const grotesk = Inter_Tight({ subsets: ['latin'], weight: ['400', '500', '600', '800'], variable: '--font-grotesk' })
+const mono = JetBrains_Mono({ subsets: ['latin'], weight: ['400', '500'], variable: '--font-mono' })
 
 export const metadata: Metadata = {
-  title: 'Mirema Art Work | Craft.Studio',
-  description: 'Visual engineering for modern brands',
+  title: 'Omno | Swahili art pop-up, Nairobi',
+  description: 'Nairobi creators, Swahili art clothing and objects — a pop-up shop and event.',
 }
 
-export default function RootLayout({
-  children,
-}: {
-  children: React.ReactNode
-}) {
+export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en">
-      <body className={inter.className}>{children}</body>
+    <html lang="en" className={`${display.variable} ${grotesk.variable} ${mono.variable}`}>
+      <body>{children}</body>
     </html>
   )
-} 
+}
