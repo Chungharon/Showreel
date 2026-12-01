@@ -7,7 +7,7 @@ const grotesk = Inter_Tight({ subsets: ['latin'], weight: ['400', '500', '600', 
 const mono = JetBrains_Mono({ subsets: ['latin'], weight: ['400', '500'], variable: '--font-mono' })
 
 export const metadata: Metadata = {
-  title: 'Omno | Swahili art pop-up, Nairobi',
+  title: 'Breaking Bread KE | Swahili art pop-up, Nairobi',
   description: 'Nairobi creators, Swahili art clothing and objects — a pop-up shop and event.',
 }
 

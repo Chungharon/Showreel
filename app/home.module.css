@@ -421,6 +421,15 @@
   .navLinks {
     display: none;
   }
+  .brand {
+    font-size: 21px;
+    white-space: nowrap;
+  }
+  .navCta {
+    padding: 9px 12px;
+    font-size: 11px;
+    white-space: nowrap;
+  }
   .heroFoot {
     grid-template-columns: 1fr;
     justify-items: start;

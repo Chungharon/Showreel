@@ -1,6 +1,7 @@
 import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
 import { getProduct, products } from '../../data/products'
+import { site } from '../../data/site'
 import ProductDetail from './ProductDetail'
 
 export function generateStaticParams() {
@@ -9,7 +10,7 @@ export function generateStaticParams() {
 
 export function generateMetadata({ params }: { params: { slug: string } }): Metadata {
   const product = getProduct(params.slug)
-  return product ? { title: `${product.name} — ${product.creator} | Omno`, description: product.summary } : {}
+  return product ? { title: `${product.name} — ${product.creator} | ${site.brand}`, description: product.summary } : {}
 }
 
 export default function ProductPage({ params }: { params: { slug: string } }) {

@@ -3,9 +3,12 @@
 import { NextResponse } from 'next/server';
 import { Resend } from 'resend';
 
-// Initialize Resend with your API key from environment variables
-// This ensures the API key is NEVER exposed to the client-side
-const resend = new Resend(process.env.RESEND_API_KEY);
+// Create the Resend client only when a request comes in, so the build does
+// not need RESEND_API_KEY (the key is still only ever used server-side).
+function getResend() {
+  const key = process.env.RESEND_API_KEY;
+  return key ? new Resend(key) : null;
+}
 
 /**
  * Handles POST requests for newsletter subscriptions.
@@ -23,6 +26,12 @@ export async function POST(request: Request) {
     // Basic validation for the email address
     if (!email || !email.includes('@')) {
       return NextResponse.json({ message: 'Invalid email address.' }, { status: 400 });
+    }
+
+    const resend = getResend();
+    if (!resend) {
+      console.error('RESEND_API_KEY is not set');
+      return NextResponse.json({ message: 'Sign-up is not available right now.' }, { status: 503 });
     }
 
     // Send the notification email using Resend
