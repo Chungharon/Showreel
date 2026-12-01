@@ -2,7 +2,7 @@
 // Everything here is placeholder copy — change it in one place.
 
 export const site = {
-  brand: 'Omno',
+  brand: 'Breaking Bread KE',
   series: 'A Swahili art pop-up',
   edition: 'Edition 01',
   venue: 'Venue TBA',
