@@ -16,7 +16,7 @@ export const site = {
   cta: 'Welcome to the table',
 
   // Music for the speaker button: a file in public/audio/ (or a full https:// link).
-  music: { src: '/audio/african-twist.m4a', title: 'African Twist' },
+  music: { src: '/audio/african-twist.mp3', title: 'African Twist' },
 
   heroImages: [
     { src: '/image/event/model.jpg', caption: 'Look 01 — pleated coat, cobalt sandals' },

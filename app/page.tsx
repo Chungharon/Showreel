@@ -16,7 +16,8 @@ import s from './home.module.css'
 gsap.registerPlugin(ScrollTrigger)
 
 const SLIDE_MS = 4500
-const UPCOMING = 2 // placeholder "dropping soon" cards in the grid
+// "Dropping soon" cards fill out the last row of the 4-column grid
+const UPCOMING = (4 - (products.length % 4)) % 4
 
 // The strip loops by sliding half its width, so each half must be wider than
 // the screen: repeat the events until there are at least 6 cards per half.
