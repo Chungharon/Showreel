@@ -15,9 +15,8 @@ export const site = {
   tagline: 'Clothes, objects & the people who make them',
   cta: 'Welcome to the table',
 
-  // Music for the speaker button. Put the file at public/audio/theme.mp3
-  // (or paste a full https:// link to a hosted .mp3).
-  music: { src: '/audio/theme.mp3', title: 'Track title — Artist' },
+  // Music for the speaker button: a file in public/audio/ (or a full https:// link).
+  music: { src: '/audio/african-twist.m4a', title: 'African Twist' },
 
   heroImages: [
     { src: '/image/event/model.jpg', caption: 'Look 01 — pleated coat, cobalt sandals' },
