@@ -477,7 +477,7 @@
   }
   /* "Back to the drop" sits right below, so keep only the speaker here */
   .barLinks > a,
-  .barLinks > span {
+  .barLinks > span[aria-hidden] {
     display: none;
   }
   .page .sound {
