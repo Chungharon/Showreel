@@ -22,15 +22,5 @@ export const site = {
     { src: '/image/event/dancer.jpg', caption: 'After dark' },
     { src: '/image/img02.jpg', caption: 'Nairobi nights' },
   ],
-
-  // Photos for the moving strip on the home page
-  gallery: [
-    { src: '/image/event/crowd.jpg', alt: 'Guests at the last pop-up' },
-    { src: '/image/event/coat-detail.jpg', alt: 'Pleated coat detail' },
-    { src: '/image/event/dj.jpg', alt: 'DJ playing a set' },
-    { src: '/image/img01.jpg', alt: 'Crowd dancing' },
-    { src: '/image/event/sandals.jpg', alt: 'Cobalt sandals on sand' },
-    { src: '/image/event/dancer.jpg', alt: 'Dancer under red light' },
-    { src: '/image/img02.jpg', alt: 'Performer at the pop-up' },
-  ],
 }
+
