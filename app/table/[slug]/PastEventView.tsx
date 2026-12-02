@@ -4,6 +4,7 @@ import Link from 'next/link'
 import { useEffect, useRef, useState } from 'react'
 import { gsap } from 'gsap'
 import { useScrollFx } from '../../../components/motion/useScrollFx'
+import SoundToggle from '../../../components/sound/SoundToggle'
 import type { PastEvent } from '../../data/events'
 import { site } from '../../data/site'
 import s from './event.module.css'
@@ -81,9 +82,12 @@ export default function PastEventView({ event, next }: Props) {
     <main ref={root} className={s.page}>
       <header className={s.bar}>
         <Link href="/" className={s.brand}>{site.brand}</Link>
-        <Link href="/#table" className={s.back} data-magnetic>
-          <span aria-hidden="true">←</span> The table
-        </Link>
+        <div className={s.barRight}>
+          <SoundToggle />
+          <Link href="/#table" className={s.back} data-magnetic>
+            <span aria-hidden="true">←</span> The table
+          </Link>
+        </div>
       </header>
 
       {/* Video hero */}

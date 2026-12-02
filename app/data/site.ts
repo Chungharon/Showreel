@@ -15,6 +15,10 @@ export const site = {
   tagline: 'Clothes, objects & the people who make them',
   cta: 'Welcome to the table',
 
+  // Music for the speaker button. Put the file at public/audio/theme.mp3
+  // (or paste a full https:// link to a hosted .mp3).
+  music: { src: '/audio/theme.mp3', title: 'Track title — Artist' },
+
   heroImages: [
     { src: '/image/event/model.jpg', caption: 'Look 01 — pleated coat, cobalt sandals' },
     { src: '/image/event/crowd.jpg', caption: 'The table — last edition' },

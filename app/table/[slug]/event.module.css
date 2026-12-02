@@ -25,6 +25,11 @@
   font-size: 24px;
   text-transform: uppercase;
 }
+.barRight {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
 .back {
   display: inline-flex;
   gap: 8px;

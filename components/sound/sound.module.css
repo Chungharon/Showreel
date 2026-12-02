@@ -1,0 +1,88 @@
+.toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 40px;
+  padding: 0 10px;
+  background: none;
+  border: 1px solid currentColor;
+  color: inherit;
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s, border-color 0.2s;
+}
+.toggle:hover {
+  background: var(--red);
+  border-color: var(--red);
+  color: var(--paper);
+}
+
+.speaker {
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+.speaker path:first-child {
+  fill: currentColor;
+}
+
+/* Little equaliser that dances while music plays */
+.bars {
+  display: flex;
+  align-items: flex-end;
+  gap: 2px;
+  height: 14px;
+  width: 0;
+  overflow: hidden;
+  transition: width 0.3s;
+}
+.bars i {
+  width: 2px;
+  height: 30%;
+  background: currentColor;
+}
+.on .bars {
+  width: 10px;
+}
+.on .bars i {
+  animation: eq 0.9s ease-in-out infinite alternate;
+}
+.on .bars i:nth-child(2) {
+  animation-delay: -0.3s;
+}
+.on .bars i:nth-child(3) {
+  animation-delay: -0.6s;
+}
+@keyframes eq {
+  from {
+    height: 20%;
+  }
+  to {
+    height: 100%;
+  }
+}
+
+.wave {
+  animation: pulse 1.6s ease-in-out infinite;
+}
+.wave2 {
+  animation-delay: 0.3s;
+}
+@keyframes pulse {
+  50% {
+    opacity: 0.35;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .on .bars i,
+  .wave {
+    animation: none;
+  }
+  .on .bars i {
+    height: 70%;
+  }
+}

@@ -147,10 +147,16 @@
 }
 .barLinks {
   display: flex;
+  align-items: center;
   gap: 8px;
   font-family: var(--mono);
   font-size: 12px;
   text-transform: uppercase;
+}
+.page .sound {
+  height: 34px;
+  margin-left: 10px;
+  border: 1px solid currentColor;
 }
 .barLinks a:hover {
   color: var(--red);
@@ -461,6 +467,21 @@
   }
   .description {
     max-width: none;
+  }
+}
+
+@media (max-width: 560px) {
+  .brand {
+    font-size: 20px;
+    white-space: nowrap;
+  }
+  /* "Back to the drop" sits right below, so keep only the speaker here */
+  .barLinks > a,
+  .barLinks > span {
+    display: none;
+  }
+  .page .sound {
+    margin-left: 0;
   }
 }
 
