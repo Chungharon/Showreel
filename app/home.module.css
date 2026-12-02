@@ -391,7 +391,7 @@
   font-size: clamp(3.6rem, 14vw, 13rem);
   line-height: 0.85;
   text-transform: uppercase;
-  color: var(--red);
+  color: var(--ink);
   text-align: center;
 }
 .eventCta {
