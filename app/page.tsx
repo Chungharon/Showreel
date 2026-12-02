@@ -6,6 +6,7 @@ import { gsap } from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import WishlistModal from '../components/WishlistModal'
 import { lockScroll } from '../components/motion/SmoothScroll'
+import SoundToggle from '../components/sound/SoundToggle'
 import { useScrollFx } from '../components/motion/useScrollFx'
 import { site } from './data/site'
 import { formatKsh, products } from './data/products'
@@ -172,9 +173,12 @@ export default function Home() {
             <a href="#table">The table</a>
             <a href="#event">Event</a>
           </nav>
-          <button type="button" className={s.navCta} onClick={openModal} data-magnetic>
-            Get on the list
-          </button>
+          <div className={s.navRight}>
+            <SoundToggle />
+            <button type="button" className={s.navCta} onClick={openModal} data-magnetic>
+              Get on the list
+            </button>
+          </div>
         </header>
 
         <div className={s.meta}>

@@ -96,6 +96,11 @@
 .navCta:hover {
   color: var(--red);
 }
+.navRight {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
 .navCta {
   background: none;
   border: 1px solid var(--paper);

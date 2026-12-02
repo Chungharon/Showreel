@@ -1,6 +1,7 @@
 'use client'
 
 import { useEffect, useRef, useState } from 'react'
+import { usePathname } from 'next/navigation'
 import { gsap } from 'gsap'
 import s from './cursor.module.css'
 
@@ -13,6 +14,8 @@ import s from './cursor.module.css'
  */
 export default function Cursor() {
   const dot = useRef<HTMLDivElement>(null)
+  const relabelRef = useRef<() => void>(() => {})
+  const pathname = usePathname()
   const [enabled, setEnabled] = useState(false)
   const [label, setLabel] = useState<string | null>(null)
   const [dark, setDark] = useState(false)
@@ -32,6 +35,18 @@ export default function Cursor() {
     let magnet: HTMLElement | null = null
 
     let shown = false
+    let last: { x: number; y: number } | null = null
+
+    const labelFrom = (target: Element | null) => {
+      const labelled = target?.closest<HTMLElement>('[data-cursor]')
+      setLabel(labelled?.dataset.cursor ?? null)
+      setDark(labelled?.dataset.cursorTone === 'dark')
+    }
+    // Page scrolled or changed under a still pointer: look again at what is under it
+    const relabel = () => {
+      if (last) labelFrom(document.elementFromPoint(last.x, last.y))
+    }
+    relabelRef.current = relabel
     const onMove = (e: PointerEvent) => {
       if (!shown && dot.current) {
         gsap.set(dot.current, { x: e.clientX, y: e.clientY })
@@ -41,10 +56,9 @@ export default function Cursor() {
       xTo(e.clientX)
       yTo(e.clientY)
 
+      last = { x: e.clientX, y: e.clientY }
       const target = e.target as HTMLElement | null
-      const labelled = target?.closest<HTMLElement>('[data-cursor]')
-      setLabel(labelled?.dataset.cursor ?? null)
-      setDark(labelled?.dataset.cursorTone === 'dark')
+      labelFrom(target)
 
       // Magnetic pull toward the pointer
       const m = target?.closest<HTMLElement>('[data-magnetic]') ?? null
@@ -62,13 +76,22 @@ export default function Cursor() {
     const onLeave = () => setLabel(null)
 
     window.addEventListener('pointermove', onMove)
+    window.addEventListener('scroll', relabel, { passive: true })
     document.addEventListener('pointerleave', onLeave)
     return () => {
       window.removeEventListener('pointermove', onMove)
+      window.removeEventListener('scroll', relabel)
       document.removeEventListener('pointerleave', onLeave)
       document.documentElement.classList.remove('has-cursor')
     }
   }, [enabled])
+
+  // New page: drop the old label, then check what is under the pointer once it renders
+  useEffect(() => {
+    setLabel(null)
+    const id = window.setTimeout(() => relabelRef.current(), 100)
+    return () => window.clearTimeout(id)
+  }, [pathname])
 
   if (!enabled) return null
   return (

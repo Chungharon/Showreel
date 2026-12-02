@@ -4,6 +4,7 @@ import Link from 'next/link'
 import { useCallback, useEffect, useRef, useState } from 'react'
 import WishlistModal from '../../../components/WishlistModal'
 import { lockScroll } from '../../../components/motion/SmoothScroll'
+import SoundToggle from '../../../components/sound/SoundToggle'
 import { formatKsh, type Product } from '../../data/products'
 import { site } from '../../data/site'
 import s from './product.module.css'
@@ -122,6 +123,7 @@ export default function ProductDetail({ product, next }: Props) {
             <Link href="/#drop">The drop</Link>
             <span aria-hidden="true">/</span>
             <Link href="/#event">Event</Link>
+            <SoundToggle className={s.sound} />
           </nav>
         </header>
 
