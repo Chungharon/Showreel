@@ -215,3 +215,15 @@ button {
   outline: none; /* focus:outline-none */
   box-shadow: 0 0 0 2px rgba(99, 102, 241, 0.5); /* focus:ring-2 focus:ring-gray-500 focus:ring-opacity-75 (approximate) */
 }
+
+/* Motion helpers (components/motion) */
+.fx-mask {
+  display: block;
+  overflow: hidden;
+  padding-bottom: 0.06em;
+  margin-bottom: -0.06em;
+}
+.has-cursor [data-cursor],
+.has-cursor [data-cursor] * {
+  cursor: none;
+}

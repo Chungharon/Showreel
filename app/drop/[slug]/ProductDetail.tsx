@@ -3,6 +3,7 @@
 import Link from 'next/link'
 import { useCallback, useEffect, useRef, useState } from 'react'
 import WishlistModal from '../../../components/WishlistModal'
+import { lockScroll } from '../../../components/motion/SmoothScroll'
 import { formatKsh, type Product } from '../../data/products'
 import { site } from '../../data/site'
 import s from './product.module.css'
@@ -55,11 +56,11 @@ export default function ProductDetail({ product, next }: Props) {
 
   const openModal = () => {
     setModalOpen(true)
-    document.body.style.overflow = 'hidden'
+    lockScroll(true)
   }
   const closeModal = () => {
     setModalOpen(false)
-    document.body.style.overflow = 'auto'
+    lockScroll(false)
   }
 
   return (
@@ -72,7 +73,7 @@ export default function ProductDetail({ product, next }: Props) {
         onPointerUp={onPointerUp}
         onPointerCancel={() => (dragX.current = null)}
       >
-        <Link href="/#drop" className={s.back} aria-label="Back to the drop">
+        <Link href="/#drop" className={s.back} aria-label="Back to the drop" data-magnetic>
           <svg viewBox="0 0 24 24" aria-hidden="true">
             <path d="M20 12H5M11 5l-7 7 7 7" />
           </svg>
@@ -89,6 +90,7 @@ export default function ProductDetail({ product, next }: Props) {
               key={i}
               type="button"
               className={`${s.slide} ${i === active ? s.slideActive : ''}`}
+              data-cursor={i === active ? 'Drag' : 'View'}
               onClick={() => go(i)}
               aria-label={i === active ? m.alt : `Show photo ${i + 1}`}
               aria-current={i === active}
@@ -214,7 +216,7 @@ export default function ProductDetail({ product, next }: Props) {
         </div>
 
         <div className={s.actions}>
-          <button type="button" className={s.cta} onClick={reserve}>
+          <button type="button" className={s.cta} onClick={reserve} data-magnetic>
             Reserve at the pop-up
           </button>
           <p className={s.notice} role="status">{notice}</p>
