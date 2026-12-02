@@ -1,103 +1,136 @@
 'use client'
 
-import { useState } from 'react'
+import { useEffect, useId, useRef, useState } from 'react'
+import { site } from '../app/data/site'
+import s from './wishlist.module.css'
 
 interface WishlistModalProps {
   isOpen: boolean
   onClose: () => void
-  // Optional: Add a prop for a custom submission handler if you want more flexibility
-  onSubmitSuccess?: () => void;
+  onSubmitSuccess?: () => void
 }
 
 export default function WishlistModal({ isOpen, onClose, onSubmitSuccess }: WishlistModalProps) {
   const [email, setEmail] = useState('')
   const [isSubmitted, setIsSubmitted] = useState(false)
-  const [isLoading, setIsLoading] = useState(false) // New state for loading indicator
-  const [error, setError] = useState<string | null>(null) // New state for error messages
-
-  const handleSubmit = async (e: React.FormEvent) => {
-    e.preventDefault()
-    setError(null) // Clear any previous errors
-
-    if (!email) {
-      setError("Please enter your email address.");
-      return;
-    }
-
-    setIsLoading(true) // Start loading
-    try {
-      // --- IMPORTANT: This is where you connect to your backend ---
-      // Replace this with your actual API endpoint for newsletter sign-ups
-      const response = await fetch('/api/subscribe-newsletter', { // Example API endpoint
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-        },
-        body: JSON.stringify({ email }),
-      })
-
-      if (!response.ok) {
-        // If the server response is not OK (e.g., 400, 500)
-        const errorData = await response.json();
-        throw new Error(errorData.message || 'Something went wrong. Please try again.');
-      }
-
-      // If submission is successful
-      setIsSubmitted(true)
-      if (onSubmitSuccess) {
-        onSubmitSuccess(); // Call an optional success callback
-      }
-    } catch (err: any) {
-      console.error('Newsletter subscription error:', err)
-      setError(err.message || 'Failed to subscribe. Please try again later.')
-      setIsSubmitted(false); // Ensure success message isn't shown on error
-    } finally {
-      setIsLoading(false) // Stop loading
-    }
-  }
+  const [isLoading, setIsLoading] = useState(false)
+  const [error, setError] = useState<string | null>(null)
+  const input = useRef<HTMLInputElement>(null)
+  const closeBtn = useRef<HTMLButtonElement>(null)
+  const titleId = useId()
 
   const handleClose = () => {
     setEmail('')
     setIsSubmitted(false)
-    setError(null) // Clear error on close
+    setError(null)
     onClose()
+  }
+
+  // Escape closes; focus the email field when the dialog opens
+  useEffect(() => {
+    if (!isOpen) return
+    const onKey = (e: KeyboardEvent) => e.key === 'Escape' && handleClose()
+    window.addEventListener('keydown', onKey)
+    const id = window.setTimeout(() => input.current?.focus(), 50)
+    return () => {
+      window.removeEventListener('keydown', onKey)
+      window.clearTimeout(id)
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [isOpen])
+
+  useEffect(() => {
+    if (isSubmitted) closeBtn.current?.focus()
+  }, [isSubmitted])
+
+  const handleSubmit = async (e: React.FormEvent) => {
+    e.preventDefault()
+    setError(null)
+    if (!email) {
+      setError('Enter your email address.')
+      return
+    }
+
+    setIsLoading(true)
+    try {
+      const response = await fetch('/api/subscribe-newsletter', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ email }),
+      })
+      if (!response.ok) {
+        const data = await response.json().catch(() => ({}))
+        throw new Error(data.message || 'Something went wrong. Please try again.')
+      }
+      setIsSubmitted(true)
+      onSubmitSuccess?.()
+    } catch (err: any) {
+      console.error('Newsletter subscription error:', err)
+      setError(err.message || 'Could not sign you up. Please try again later.')
+    } finally {
+      setIsLoading(false)
+    }
   }
 
   if (!isOpen) return null
 
   return (
-    <div className="wishlist-modal active" onClick={handleClose}>
-      <div className="wishlist-content" onClick={(e) => e.stopPropagation()}>
-        <button className="close-modal" onClick={handleClose}>&times;</button>
-        
+    <div className={s.backdrop} onClick={handleClose}>
+      <div
+        className={s.panel}
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby={titleId}
+        onClick={(e) => e.stopPropagation()}
+        data-lenis-prevent
+      >
+        <div className={s.top}>
+          <span>{site.brand} · {site.edition}</span>
+          <button type="button" className={s.close} onClick={handleClose} aria-label="Close">
+            Close <span aria-hidden="true">×</span>
+          </button>
+        </div>
+
         {!isSubmitted ? (
           <>
-            <h2>Join Our Newsletter</h2> {/* Updated title */}
-            <p>Stay updated with our latest news, exclusive offers, and product launches!</p>
-            <form className="wishlist-form" onSubmit={handleSubmit}>
-              <input 
-                type="email" 
-                placeholder="Enter your email address" 
+            <h2 id={titleId} className={s.title}>Get on the list</h2>
+            <p className={s.lede}>
+              Be first to hear the date, the venue and which Nairobi creators are bringing what to the table.
+            </p>
+            <form className={s.form} onSubmit={handleSubmit} noValidate>
+              <label className={s.label} htmlFor={`${titleId}-email`}>Email</label>
+              <input
+                ref={input}
+                id={`${titleId}-email`}
+                className={s.input}
+                type="email"
+                inputMode="email"
+                autoComplete="email"
+                placeholder="you@example.com"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
-                required 
-                disabled={isLoading} // Disable input while loading
+                disabled={isLoading}
+                aria-invalid={Boolean(error)}
+                aria-describedby={error ? `${titleId}-error` : undefined}
+                required
               />
-              <button type="submit" disabled={isLoading}>
-                {isLoading ? 'Subscribing...' : 'Subscribe'} {/* Dynamic button text */}
+              {error && (
+                <p id={`${titleId}-error`} className={s.error} role="alert">{error}</p>
+              )}
+              <button type="submit" className={s.submit} disabled={isLoading}>
+                {isLoading ? 'Joining…' : <>Join the table <span aria-hidden="true">→</span></>}
               </button>
-              {error && <p className="error-message" style={{ color: 'red', marginTop: '10px' }}>{error}</p>} {/* Display error message */}
+              <p className={s.note}>One email per drop. No spam, ever.</p>
             </form>
           </>
         ) : (
           <>
-            <h2>Thank You for Subscribing!</h2> {/* Updated success title */}
-            <p>You've been added to our newsletter. Get ready for exciting updates!</p>
-            <button
-              onClick={handleClose}
-              className="newsletter-close-btn"
-              >
-              Close
+            <h2 id={titleId} className={s.title}>{site.title.join(' ')}</h2>
+            <p className={s.lede} role="status">
+              You’re on the list. We’ll email you the date, the venue and the first look at the drop.
+            </p>
+            <button ref={closeBtn} type="button" className={s.submit} onClick={handleClose}>
+              Back to the site
             </button>
           </>
         )}
